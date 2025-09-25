@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Account Log in or Sign in Popup</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .login-header {
+    font-weight: bold;
+    font-size: 1.23em;
+    text-align: center;
+    margin: 28px 0 14px 0;
+  }
+  .login-card,
+  .signin-card {
+    background: #fff;
+    box-shadow: 0 5px 14px #e7e7e7;
+    border-radius: 17px;
+    max-width: 430px;
+    margin: 0 auto 34px auto;
+    padding: 24px 36px 25px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .login-card {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 28px;
+    position: relative;
+  }
+  .login-icon {
+    font-size: 2.9em;
+    margin-right: 13px;
+    margin-top: 8px;
+  }
+  .login-form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .login-title {
+    font-weight: 600;
+    font-size: 1.03em;
+    margin-bottom: 3px;
+  }
+  .input-label {
+    font-size: 0.91em;
+    margin-bottom: 2px;
+    color: #000;
+  }
+  .input-box {
+    border-radius: 7px;
+    padding: 8px 10px;
+    border: 1.5px solid #c2c2c2;
+    font-size: 1em;
+    width: 220px;
+    margin-bottom: 4px;
+    background: #f7f6f5;
+    transition: border 0.13s;
+  }
+  .input-box:focus {
+    border-color: #e96a30;
+    outline: none;
+  }
+  .small-hint {
+    font-size: 0.8em;
+    color: #a75a20;
+    margin-bottom: 8px;
+    margin-top: -3px;
+  }
+  .login-btn {
+    background: #e96a30;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 7px 28px;
+    cursor: pointer;
+    margin-top: 23px;
+    transition: background 0.18s;
+  }
+  .login-btn:hover {
+    background: #cf5220;
+  }
+
+ .signin-card {
+  flex-direction: column;
+  max-width: 700px; /* increased from 430px to 700px */
+  margin: 0 auto 34px auto;
+  padding: 24px 36px 25px 36px;
+  background: #fff;
+  box-shadow: 0 5px 14px #e7e7e7;
+  border-radius: 17px;
+}
+
+  .signin-title {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.03em;
+    margin-bottom: 5px;
+  }
+  .signin-fields-row {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 7px;
+  }
+  .signin-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 180px;
+  }
+  .signin-btn,
+  .verify-btn {
+    background: #e96a30;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    font-size: 1em;
+    padding: 7px 28px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 6px;
+    transition: background 0.18s;
+  }
+  .signin-btn:hover,
+  .verify-btn:hover {
+    background: #cf5220;
+  }
+  .vertical-divider {
+    width: 2px;
+    background: #eee;
+    margin: 0 12px;
+    height: 68px;
+    align-self: center;
+  }
+  @media (max-width: 700px) {
+    .login-card,
+    .signin-card {
+      padding: 14px 5vw;
+    }
+    .login-card {
+      max-width: 98vw;
+    }
+    .signin-card {
+      max-width: 98vw;
+    }
+    .signin-fields-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vertical-divider {
+      display: none;
+    }
+    .login-btn,
+    .signin-btn,
+    .verify-btn {
+      padding: 7px 15px;
+    }
+    .input-box {
+      width: 99%;
+    }
+  }
+
+  /* Enlarged popup styling */
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(64, 64, 64, 0.15);
+    justify-content: center;
+    align-items: center;
+  }
+  .popup-modal {
+    background: #fff;
+    border-radius: 13px;
+    padding: 40px 36px 30px 36px;
+    min-width: 320px;
+    max-width: 420px;
+    box-shadow: 0 3px 18px #d8d8d8;
+    text-align: center;
+    position: relative;
+  }
+  .popup-modal h3 {
+    font-size: 1.11em;
+    font-weight: 500;
+    margin-bottom: 17px;
+  }
+  .code-inputs {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .code-inputs input {
+    width: 40px;
+    height: 50px;
+    font-size: 1.4em;
+    text-align: center;
+    border: none;
+    border-bottom: 2.6px solid #e96a30;
+    background: transparent;
+    outline: none;
+    transition: border 0.14s;
+  }
+  .code-inputs input:focus {
+    border-bottom: 2.6px solid #cf5220;
+  }
+  .not-received {
+    font-size: 0.97em;
+    color: #222;
+    margin-bottom: 7px;
+  }
+  .resend-link {
+    color: #e96a30;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+    font-size: 0.99em;
+  }
+  .try-sec {
+    color: #cf5220;
+    font-size: 0.94em;
+    margin-top: 1px;
+    margin-bottom: 5px;
+  }
+  .popup-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .popup-btn {
+    background: #e96a30;
+    color: #fff;
+    border: none;
+    border-radius: 17px;
+    font-size: 1em;
+    font-weight: bold;
+    padding: 7px 25px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .popup-btn:hover {
+    background: #cf5220;
+  }
+</style>
+</head>
+<body>
+       <!--Header-->
+<!-- Top White Bar -->
+<div class="top-bar">
+  <div class="logo-container">
+    <img src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric dreams" />
+    <span>Electric dreams</span>
+  </div>
+  <div class="top-buttons">
+    <a href="tel:+911234567890" class="call-btn">Call(+91)1234567890</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+  <form class="search-form">
+    <input type="search" placeholder="Search electricians" />
+    <button type="submit">&#128269;</button>
+  </form>
+  <ul class="nav-menu">
+   <ul class="nav-menu">
+  <li><a href="index.html">Home</a></li>
+  <li class="dropdown">
+    <a href="service.html" class="dropdown-toggle" id="serviceNav">Services⮟</a>
+    <div class="dropdown-menu" id="serviceDropdown">
+      <div class="dropdown-col">
+        <div class="dropdown-title">Commercial services</div>
+        <ul>
+          <li>Commercial Lighting Installation</li>
+          <li>Commercial Electrician</li>
+          <li>Commercial Lighting</li>
+          <li>Commercial Switchboard</li>
+          <li>Electrical Testing & Tagging</li>
+          <li>Electrical Maintenance</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Emergency & Outdoor Security Lighting</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Residential services</div>
+        <ul>
+          <li>Air Conditioner Installation</li>
+          <li>Appliance Installation</li>
+          <li>CCTV & Alarm Installation</li>
+          <li>Digital Antenna & TV Installation</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Energy Assessment & Management</li>
+          <li>Smart Home Installation</li>
+          <li>Lighting, Fans and PowerPoints</li>
+          <li>Smoke Alarm Installation</li>
+          <li>Switchboard Health Check</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Why Choose Us?</div>
+        <div class="dropdown-why">
+          Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="emergency.html">Emergency electrician</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="areas.html">Areas we service</a></li>
+  <li><a href="account.html">Account</a></li>
+   <li><a href="#" id="cartLink">Cart</a></li>
+</ul>
+</nav>
+<div class="popup-overlay" id="cartPopupOverlay">
+  <div class="cart-popup">
+    <button class="close-popup" id="closeCart">&times;</button>
+    <div class="cart-title">Cart</div>
+    <div class="cart-item">Bulb/tubelight holder installation</div>
+    <div class="cart-qty-row">
+      <span>Add</span>
+      <button class="qty-btn" id="decreaseQty">-</button>
+      <span id="cartQty">1</span>
+      <button class="qty-btn" id="increaseQty">+</button>
+    </div>
+    <div class="cart-amount">Amount: ₹<span id="cartAmount">109</span></div>
+    <div class="visitation-alert" id="visitAlert">Add ₹92 more to save on visitation fees</div>
+    <button class="book-btn" id="bookNowBtn" onclick="window.location.href='booking.html'">Book now</button>
+    <div class="divider"></div>
+    <div class="visitation-offer-block">
+      <div class="visit-offer-title">
+        <span style="font-size:1.3em;margin-right:6px;">🟠</span>
+        Get visitation fees offer
+      </div>
+      <div class="visit-offer-desc">On orders above ₹200</div>
+      <a class="offer-link" href="#">View more offers</a>
+    </div>
+    <div class="divider"></div>
+    <div class="promise-block">
+      <div class="promise-title">UC promise</div>
+      <ul>
+        <li>Verified professionals</li>
+        <li>Hassle free booking</li>
+        <li>Transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  <div class="login-header">Account Log in or Sign in</div>
+  <div class="login-card">
+    <div class="login-icon">👤</div>
+    <div class="login-form-group">
+      <div class="login-title">Log in to book your services</div>
+      <label class="input-label" for="login-phone">Enter Phone Number</label>
+      <input type="tel" class="input-box" id="login-phone" maxlength="10" placeholder="Phone number" />
+      <div class="small-hint">Enter mobile number, we will send a verification code</div>
+      <button class="login-btn" id="loginBtn">Log in</button>
+    </div>
+  </div>
+
+  <div class="signin-card">
+    <div class="signin-title">Sign In with email or mobile number</div>
+    <div class="signin-fields-row">
+      <div class="signin-col">
+        <label class="input-label" for="signin-phone">Phone Number</label>
+        <input type="tel" class="input-box" id="signin-phone" maxlength="10" placeholder="Phone number" />
+        <button class="verify-btn" id="verifyBtn">Verify</button>
+      </div>
+      <div class="vertical-divider"></div>
+      <div class="signin-col">
+        <label class="input-label" for="signin-email">Email address</label>
+        <input type="email" class="input-box" id="signin-email" placeholder="Email id" />
+        <label class="input-label" for="signin-password">Password</label>
+        <input type="password" class="input-box" id="signin-password" placeholder="10 digit" />
+        <button class="signin-btn" id="signinBtn">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup modal markup -->
+  <div class="popup-overlay" id="codePopup">
+    <div class="popup-modal">
+      <h3>Enter verification code that send to your mobile number</h3>
+      <div class="code-inputs">
+        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+      </div>
+      <div class="not-received">
+        Not received? <span class="resend-link" id="resendCode">Resend</span>
+      </div>
+      <div class="try-sec" id="trySec">Try in 60 sec</div>
+      <div class="popup-actions">
+        <button class="popup-btn" id="backBtn">Back</button>
+        <button class="popup-btn" id="submitBtn">Submit</button>
+      </div>
+    </div>
+  </div>
+<!--Footer-->
+<footer class="ed-footer">
+  <div class="footer-col ed-footer-brand">
+    <img class="footer-logo" src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams">
+    <div class="footer-desc">
+      Voltaic Electrical provides expert residential,<br>
+      commercial, and emergency electrical<br>
+      services across Perth.
+    </div>
+    <div class="footer-socials">
+  <img src="images/instagram.png" alt="Instagram Logo" width="18" height="18">
+<img src="images/search.png" alt="Google Logo" width="18" height="18">
+</div>
+</div>
+  <div class="footer-col">
+    <div class="footer-heading">Services</div>
+    <div class="footer-link">Lighting</div>
+    <div class="footer-link">Private Power Poles</div>
+    <div class="footer-link">Smoke Alarms</div>
+    <div class="footer-link">EV Chargers</div>
+    <div class="footer-link">Air Conditioning</div>
+    <div class="footer-link">Thermographic Imaging</div>
+    <div class="footer-link"><strong>View All</strong></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Company</div>
+    <div class="footer-link">About</div>
+    <div class="footer-link">Service Areas</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">Reviews</div>
+    <div class="footer-link">Resources</div>
+    <div class="footer-link">Sitemap</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Get in Touch</div>
+    <div class="footer-info"><span class="footer-icon">📍</span> Location, Chennai</div>
+    <div class="footer-info"><span class="footer-icon">📞</span> (+91)1234567890</div>
+    <div class="footer-info"><span class="footer-icon">✉️</span> Support@electricdreams.com</div>
+  </div>
+</footer>
+  <script>
+    function showPopup() {
+      document.getElementById("codePopup").style.display = "flex";
+    }
+    function hidePopup() {
+      document.getElementById("codePopup").style.display = "none";
+    }
+    document.getElementById("loginBtn").onclick = showPopup;
+    document.getElementById("verifyBtn").onclick = showPopup;
+    document.getElementById("backBtn").onclick = hidePopup;
+    document.getElementById("submitBtn").onclick = function () {
+      hidePopup();
+      alert("Verification code submitted!");
+    };
+    document.getElementById("signinBtn").onclick = function () {
+      alert("Sign Up button clicked!");
+    };
+    // Resend logic demonstration
+    document.getElementById("resendCode").onclick = function () {
+      document.getElementById("trySec").textContent = "Code resent!";
+      setTimeout(function () {
+        document.getElementById("trySec").textContent = "Try in 60 sec";
+      }, 2000);
+    };
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

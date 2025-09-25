@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .services-banner {
+  background: #3886c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 32px 0;
+  font-family: Arial, sans-serif;
+  margin-top: 40px;
+}
+
+.services-banner-content {
+  text-align: center;
+  color: #fff;
+  max-width: 480px;
+  flex: 1 1 0;
+}
+
+.services-banner-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.services-banner-desc {
+  font-size: 1.12rem;
+  line-height: 1.32;
+}
+
+.services-banner-img {
+  flex: none;
+  margin-left: 38px;
+  margin-right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.services-banner-img img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #3886c7;
+  box-shadow: 0 4px 20px rgba(20,38,70,.07);
+  background: #fff;
+}
+
+@media (max-width: 800px) {
+  .services-banner {
+    flex-direction: column;
+    padding: 32px 0 20px 0;
+  }
+  .services-banner-content {
+    margin-bottom: 20px;
+    max-width: 97vw;
+  }
+  .services-banner-img img {
+    width: 160px;
+    height: 160px;
+  }
+}
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+  padding: 34px 16px 14px 16px;
+  max-width: 1060px;
+  margin: auto;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(30,38,70,0.13);
+  display: flex;
+  flex-direction: column;
+  min-height: 325px;
+}
+
+.service-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-info {
+  background: #1b67b6;
+  color: #fff;
+  padding: 22px 18px 18px 18px;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  position: relative;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 1.07rem;
+  margin-bottom: 7px;
+}
+
+.card-desc {
+  font-size: 0.97rem;
+  margin-bottom: 19px;
+  line-height: 1.35;
+  flex: 1 1 0;
+}
+
+.card-btn {
+  background: #fff;
+  color: #1b67b6;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 50px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  font-weight: 700;
+  align-self: flex-end;
+  box-shadow: 0 2px 6px rgba(30,38,70,0.07);
+  transition: background 0.18s, color 0.18s;
+}
+
+.card-btn:hover {
+  background: #1b67b6;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+@media (max-width: 900px) {
+  .service-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+  .service-card img {
+    height: 110px;
+  }
+  .card-info {
+    padding: 16px 9px 11px 9px;
+  }
+}
+.contact-flexbox {
+  display: flex;
+  gap: 38px;
+  background: #e66b18;
+  padding: 28px 12px 38px 12px;
+  max-width: 970px;
+  border-radius: 4px;
+  margin: 18px auto;
+}
+.contact-left {
+  flex: 1;
+  color: #fff;
+  padding-top: 11px;
+}
+.contact-label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.contact-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 19px;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #313131;
+  border-radius: 11px;
+  padding: 15px 17px 13px 13px;
+  margin-bottom: 17px;
+  font-weight: 600;
+  gap: 14px;
+}
+.contact-card-icon {
+  background: #e66b18;
+  color: #fff;
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+}
+
+.contact-right {
+  flex: 1.15;
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  max-width: 410px;
+}
+
+.inline-fields {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.inline-fields > div { flex: 1; }
+#contactForm label { font-size: .96rem; font-weight: 700; }
+#contactForm input, #contactForm textarea {
+  width: 90%; border: 1px solid #bababa; border-radius: 6px;
+  font-size: .97rem; padding: 7px 10px;
+  margin-bottom: 13px;
+}
+#contactForm textarea { min-height: 52px; resize: vertical; }
+.send-btn {
+  width: 100%; background: #e66b18; color: #fff; border: none;
+  border-radius: 18px; padding: 9px 0; font-size: 1.13rem; font-weight: 700;
+  margin-top: 7px; cursor: pointer; transition: background 0.12s;
+}
+.send-btn:hover { background: #d45513; }
+
+
+@media (max-width: 900px) {
+  .contact-flexbox { flex-direction: column; gap: 16px; padding: 14px 2vw 18px 2vw;}
+  .contact-right { max-width: 100vw;}
+}
+
+/* Popup Modal styles */
+.contact-modal {
+  display: none; position: fixed; z-index: 1000;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.32); align-items: center; justify-content: center;
+}
+.modal-content {
+  background: #fff; padding: 24px 36px; border-radius: 15px;
+  text-align: center; min-width: 260px; max-width: 96vw; position: relative;
+}
+.close-btn {
+  position: absolute; top: 10px; right: 18px; font-size: 2rem; color: #e66b18;
+  cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+     <!--Header-->
+<!-- Top White Bar -->
+<div class="top-bar">
+  <div class="logo-container">
+    <img src="images/IMG_20250618_142909_276-removebg-preview.png" onclick="window.location.href='index.html'" alt="Electric dreams" />
+    <span>Electric dreams</span>
+  </div>
+  <div class="top-buttons">
+    <a href="tel:+911234567890" class="call-btn">Call(+91)1234567890</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+  <form class="search-form">
+    <input type="search" placeholder="Search electricians" />
+    <button type="submit">&#128269;</button>
+  </form>
+  <ul class="nav-menu">
+   <ul class="nav-menu">
+  <li><a href="index.html">Home</a></li>
+  <li class="dropdown">
+    <a href="service.html" class="dropdown-toggle" id="serviceNav">Services⮟</a>
+    <div class="dropdown-menu" id="serviceDropdown">
+      <div class="dropdown-col">
+        <div class="dropdown-title">Commercial services</div>
+        <ul>
+          <li>Commercial Lighting Installation</li>
+          <li>Commercial Electrician</li>
+          <li>Commercial Lighting</li>
+          <li>Commercial Switchboard</li>
+          <li>Electrical Testing & Tagging</li>
+          <li>Electrical Maintenance</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Emergency & Outdoor Security Lighting</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Residential services</div>
+        <ul>
+          <li>Air Conditioner Installation</li>
+          <li>Appliance Installation</li>
+          <li>CCTV & Alarm Installation</li>
+          <li>Digital Antenna & TV Installation</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Energy Assessment & Management</li>
+          <li>Smart Home Installation</li>
+          <li>Lighting, Fans and PowerPoints</li>
+          <li>Smoke Alarm Installation</li>
+          <li>Switchboard Health Check</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Why Choose Us?</div>
+        <div class="dropdown-why">
+          Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="emergency.html">Emergency electrician</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="areas.html">Areas we service</a></li>
+  <li><a href="account.html">Account</a></li>
+      <li><a href="#" id="cartLink">Cart</a></li>
+  </ul>
+</nav>
+
+<div class="popup-overlay" id="cartPopupOverlay">
+  <div class="cart-popup">
+    <button class="close-popup" id="closeCart">&times;</button>
+    <div class="cart-title">Cart</div>
+    <div class="cart-item">Bulb/tubelight holder installation</div>
+    <div class="cart-qty-row">
+      <span>Add</span>
+      <button class="qty-btn" id="decreaseQty">-</button>
+      <span id="cartQty">1</span>
+      <button class="qty-btn" id="increaseQty">+</button>
+    </div>
+    <div class="cart-amount">Amount: ₹<span id="cartAmount">109</span></div>
+    <div class="visitation-alert" id="visitAlert">Add ₹92 more to save on visitation fees</div>
+    <button class="book-btn" id="bookNowBtn" onclick="window.location.href='booking.html'">Book now</button>
+    <div class="divider"></div>
+    <div class="visitation-offer-block">
+      <div class="visit-offer-title">
+        <span style="font-size:1.3em;margin-right:6px;">🟠</span>
+        Get visitation fees offer
+      </div>
+      <div class="visit-offer-desc">On orders above ₹200</div>
+      <a class="offer-link" href="#">View more offers</a>
+    </div>
+    <div class="divider"></div>
+    <div class="promise-block">
+      <div class="promise-title">UC promise</div>
+      <ul>
+        <li>Verified professionals</li>
+        <li>Hassle free booking</li>
+        <li>Transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+    <div class="services-banner">
+  <div class="services-banner-content">
+    <h2 class="services-banner-title">Commercial Services</h2>
+    <p class="services-banner-desc">
+      Our licensed electricians are experienced in handling the unique electrical demands of commercial properties, from offices and retail spaces to restaurants and warehouses.
+    </p>
+  </div>
+  <div class="services-banner-img">
+    <img src="images/IMG_20250617_202924_846.jpg" alt="Commercial Electrician at Work">
+  </div>
+</div>
+
+<div class="service-card-grid">
+  <!--Card -->
+  <div class="service-card">
+    <img src="images/IMG_20250617_203029_459.jpg" onclick="window.location.href='lights.html'" alt="Lighting Installation">
+    <div class="card-info">
+      <div class="card-title">Lighting installation</div>
+      <div class="card-desc">Energy-efficient lighting solutions for your home or business.</div>
+      <button class="card-btn" aria-label="View Lighting"><span>&#8594;</span></button>
+    </div>
+  </div>
+  <div class="service-card">
+    <img src="images/IMG_20250618_191828_640.jpg" alt="Commercial Electrician">
+    <div class="card-info">
+      <div class="card-title">Commercial electrician</div>
+      <div class="card-desc">Specializes in installing, maintaining, and repairing.</div>
+      <button class="card-btn" aria-label="View Electrician"><span>&#8594;</span></button>
+    </div>
+  </div>
+  <div class="service-card">
+    <img src="images/IMG_20250618_191851_312.jpg" alt="Commercial Lighting">
+    <div class="card-info">
+      <div class="card-title">Commercial lighting</div>
+      <div class="card-desc">Encompasses various illumination systems designed for functionality.</div>
+      <button class="card-btn" aria-label="View Lighting"><span>&#8594;</span></button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <img src="images/IMG_20250618_191930_552.jpg" alt="Switchboard">
+    <div class="card-info">
+      <div class="card-title">Switchboard</div>
+      <div class="card-desc">Troubleshooting electrical faults, replacing damaged components</div>
+      <button class="card-btn" aria-label="View Switchboard"><span>&#8594;</span></button>
+    </div>
+  </div>
+  <div class="service-card">
+    <img src="images/IMG_20250618_191939_627.jpg" alt="Electrical Testing & Tagging">
+    <div class="card-info">
+      <div class="card-title">Electrical testing&amp; tagging</div>
+      <div class="card-desc">Safe for use by inspecting, testing, and labeling it with the results</div>
+      <button class="card-btn" aria-label="View Testing"><span>&#8594;</span></button>
+    </div>
+  </div>
+  <div class="service-card">
+    <img src="images/IMG_20250618_192010_817.jpg" alt="Electrical Maintenance">
+    <div class="card-info">
+      <div class="card-title">Electrical maintenance</div>
+      <div class="card-desc">Inspecting, testing, and repairing electrical systems and equipment</div>
+      <button class="card-btn" aria-label="View Maintenance"><span>&#8594;</span></button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <img src="images/IMG_20250618_192050_373.jpg" alt="Electrical Safety Inspection">
+    <div class="card-info">
+      <div class="card-title">Electrical safety inspection</div>
+      <div class="card-desc">Assess a property’s electrical system to ensure it meets safety standards</div>
+      <button class="card-btn" aria-label="View Inspection"><span>&#8594;</span></button>
+    </div>
+  </div>
+  <div class="service-card">
+    <img src="images/IMG_20250618_192114_988.jpg" alt="Emergency & Outdoor Security Lighting">
+    <div class="card-info">
+      <div class="card-title">Emergency&amp; outdoor security lighting</div>
+      <div class="card-desc">Keep your property secure and illuminated during emergencies</div>
+      <button class="card-btn" aria-label="View Security"><span>&#8594;</span></button>
+    </div>
+  </div>
+<div class="service-card">
+    <img src="images/IMG_20250618_191828_640.jpg" alt="Commercial Electrician">
+    <div class="card-info">
+      <div class="card-title">Commercial electrician</div>
+      <div class="card-desc">Specializes in installing, maintaining, and repairing.</div>
+      <button class="card-btn" aria-label="View Electrician"><span>&#8594;</span></button>
+    </div>
+  </div>
+  </div>
+
+  <!-- Contact Section -->
+<div class="contact-flexbox">
+  <div class="contact-left">
+    <div class="contact-label">Get in Touch</div>
+    <div class="contact-title">Contact Electric Dreams</div>
+    <div class="contact-card">
+      <span class="contact-card-icon">📞</span>
+      <div>
+        <div>Call us 24/7</div>
+        <div>(+91)1234567890</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-card-icon">$</span>
+      <div>
+        <div>Callout free</div>
+        <div>During business hours(7.00 AM-5.00PM)</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <form id="contactForm">
+      <div class="inline-fields">
+        <div><label>First Name</label><input required></div>
+        <div><label>Last Name</label><input required></div>
+      </div>
+      <div class="inline-fields">
+        <div><label>Phone Number</label><input required></div>
+        <div><label>Email Address</label><input type="email" required></div>
+      </div>
+      <label>Address (Optional)</label><input>
+      <label>How can we help?</label><textarea required></textarea>
+      <button type="submit" class="send-btn">Send Message</button>
+    </form>
+  </div>
+</div>
+<!-- Popup Modal -->
+<div id="contactModal" class="contact-modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Your message was sent! Thank you for contacting Electric Dreams.</h3>
+  </div>
+</div>
+
+<!--Footer-->
+<footer class="ed-footer">
+  <div class="footer-col ed-footer-brand">
+    <img class="footer-logo" src="images/IMG_20250618_142909_276-removebg-preview.png" onclick="window.location.href='index.html'" alt="Electric Dreams">
+    <div class="footer-desc">
+      Voltaic Electrical provides expert residential,<br>
+      commercial, and emergency electrical<br>
+      services across Perth.
+    </div>
+    <div class="footer-socials">
+  <img src="images/instagram.png" alt="Instagram Logo" width="18" height="18">
+<img src="images/search.png" alt="Google Logo" width="18" height="18">
+
+</div>
+
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Services</div>
+    <div class="footer-link">Lighting</div>
+    <div class="footer-link">Private Power Poles</div>
+    <div class="footer-link">Smoke Alarms</div>
+    <div class="footer-link">EV Chargers</div>
+    <div class="footer-link">Air Conditioning</div>
+    <div class="footer-link">Thermographic Imaging</div>
+    <div class="footer-link"><strong>View All</strong></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Company</div>
+    <div class="footer-link">About</div>
+    <div class="footer-link">Service Areas</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">Reviews</div>
+    <div class="footer-link">Resources</div>
+    <div class="footer-link">Sitemap</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Get in Touch</div>
+    <div class="footer-info"><span class="footer-icon">📍</span> Location, Chennai</div>
+    <div class="footer-info"><span class="footer-icon">📞</span> (+91)1234567890</div>
+    <div class="footer-info"><span class="footer-icon">✉️</span> Support@electricdreams.com</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+    // JavaScript for popup
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("contactModal").style.display = "flex";
+});
+document.querySelector(".close-btn").onclick = function() {
+  document.getElementById("contactModal").style.display = "none";
+};
+window.onclick = function(e) {
+  if (e.target == document.getElementById("contactModal")) {
+    document.getElementById("contactModal").style.display = "none";
+  }
+};
+</script>
+</body>
+</html>

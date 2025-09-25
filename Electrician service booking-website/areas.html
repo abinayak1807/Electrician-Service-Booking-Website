@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Areas We Service</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .areas-header {
+      color: #e96a30;
+      font-size: 1.6em;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 37px;
+      margin-bottom: 6px;
+      font-family: Arial, sans-serif;
+    }
+    .areas-sub {
+      text-align: center;
+      font-size: 1.07em;
+      margin-bottom: 31px;
+      font-family: Arial, sans-serif;
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 712px;
+      margin: 0 auto 38px auto;
+      font-family: Arial, sans-serif;
+    }
+    .area-item {
+      background: #ededed;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.13em;
+      padding: 15px 0;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.17s, box-shadow 0.14s;
+    }
+    .area-item:hover {
+      background: #e96a30;
+      color: #fff;
+      box-shadow: 0 0 7px #efaf91;
+    }
+    .service-popup {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e96a30;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 1.18em;
+      font-weight: bold;
+      box-shadow: 0 4px 14px rgba(85,33,12,.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s;
+      z-index: 1002;
+    }
+    .service-popup.show {
+      opacity: 1;
+    }
+    @media (max-width: 700px) {
+      .areas-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+        font-size: 1em;
+        max-width: 470px;
+      }
+    }
+    @media (max-width: 460px) {
+      .areas-header {font-size: 1.09em;}
+      .areas-grid {grid-template-columns:1fr;font-size:1em;}
+      .areas-sub {font-size:.93em;}
+    }
+     .contact-banner {
+  width: 100%;
+  background: #e66b18;
+  border-radius: 20px;
+  padding: 28px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.contact-banner-content {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.contact-banner-text {
+  color: #fff;
+  font-size: 1.37rem;
+  font-weight: 700;
+  text-align: left;
+  flex: 2 1 0;
+  margin-right: 10px;
+  line-height: 1.28;
+}
+
+.contact-banner-call {
+  background: #fff;
+  color: #222;
+  border-radius: 38px;
+  padding: 11px 26px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  text-decoration: none;
+  outline: none;
+  transition: background 0.15s;
+  box-shadow: 0 2px 7px rgba(50,36,23,0.09);
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .contact-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+  }
+  .contact-banner-text {
+    font-size: 1.01rem;
+    text-align: center;
+    margin-right: 0;
+  }
+  .contact-banner-call {
+    font-size: 0.97rem;
+    padding: 9px 18px;
+    align-self: center;
+  }
+  .contact-banner {
+    border-radius: 13px;
+    padding: 17px 0;
+  }
+}
+  </style>
+</head>
+<body>
+ <!--Header-->
+<!-- Top White Bar -->
+<div class="top-bar">
+  <div class="logo-container">
+    <img src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric dreams" />
+    <span>Electric dreams</span>
+  </div>
+  <div class="top-buttons">
+    <a href="tel:+911234567890" class="call-btn">Call(+91)1234567890</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+  <form class="search-form">
+    <input type="search" placeholder="Search electricians" />
+    <button type="submit">&#128269;</button>
+  </form>
+  <ul class="nav-menu">
+   <ul class="nav-menu">
+  <li><a href="index.html">Home</a></li>
+  <li class="dropdown">
+    <a href="service.html" class="dropdown-toggle" id="serviceNav">Services⮟</a>
+    <div class="dropdown-menu" id="serviceDropdown">
+      <div class="dropdown-col">
+        <div class="dropdown-title">Commercial services</div>
+        <ul>
+          <li>Commercial Lighting Installation</li>
+          <li>Commercial Electrician</li>
+          <li>Commercial Lighting</li>
+          <li>Commercial Switchboard</li>
+          <li>Electrical Testing & Tagging</li>
+          <li>Electrical Maintenance</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Emergency & Outdoor Security Lighting</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Residential services</div>
+        <ul>
+          <li>Air Conditioner Installation</li>
+          <li>Appliance Installation</li>
+          <li>CCTV & Alarm Installation</li>
+          <li>Digital Antenna & TV Installation</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Energy Assessment & Management</li>
+          <li>Smart Home Installation</li>
+          <li>Lighting, Fans and PowerPoints</li>
+          <li>Smoke Alarm Installation</li>
+          <li>Switchboard Health Check</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Why Choose Us?</div>
+        <div class="dropdown-why">
+          Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="emergency.html">Emergency electrician</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="areas.html">Areas we service</a></li>
+  <li><a href="account.html">Account</a></li>
+     <li><a href="#" id="cartLink">Cart</a></li>
+  </ul>
+</nav>
+
+<div class="popup-overlay" id="cartPopupOverlay">
+  <div class="cart-popup">
+    <button class="close-popup" id="closeCart">&times;</button>
+    <div class="cart-title">Cart</div>
+    <div class="cart-item">Bulb/tubelight holder installation</div>
+    <div class="cart-qty-row">
+      <span>Add</span>
+      <button class="qty-btn" id="decreaseQty">-</button>
+      <span id="cartQty">1</span>
+      <button class="qty-btn" id="increaseQty">+</button>
+    </div>
+    <div class="cart-amount">Amount: ₹<span id="cartAmount">109</span></div>
+    <div class="visitation-alert" id="visitAlert">Add ₹92 more to save on visitation fees</div>
+    <button class="book-btn" id="bookNowBtn" onclick="window.location.href='booking.html'">Book now</button>
+    <div class="divider"></div>
+    <div class="visitation-offer-block">
+      <div class="visit-offer-title">
+        <span style="font-size:1.3em;margin-right:6px;">🟠</span>
+        Get visitation fees offer
+      </div>
+      <div class="visit-offer-desc">On orders above ₹200</div>
+      <a class="offer-link" href="#">View more offers</a>
+    </div>
+    <div class="divider"></div>
+    <div class="promise-block">
+      <div class="promise-title">UC promise</div>
+      <ul>
+        <li>Verified professionals</li>
+        <li>Hassle free booking</li>
+        <li>Transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  <div class="areas-header">Areas we services</div>
+  <div class="areas-sub">
+    Below are some areas we provide electrical services to. But, don’t worry if your area is not listed, we likely service your area too!
+  </div>
+  <div class="areas-grid">
+    <div class="area-item">Ariyalur</div>
+    <div class="area-item">Chengalpattu</div>
+    <div class="area-item">Chennai</div>
+    <div class="area-item">Coimbatore</div>
+    <div class="area-item">Cuddalore</div>
+    <div class="area-item">Dharmapuri</div>
+    <div class="area-item">Dindigul</div>
+    <div class="area-item">Erode</div>
+    <div class="area-item">Kallakurichi</div>
+    <div class="area-item">Kancheepuram</div>
+    <div class="area-item">Kanniyakumari</div>
+    <div class="area-item">Karur</div>
+    <div class="area-item">Krishnagiri</div>
+    <div class="area-item">Madurai</div>
+    <div class="area-item">Mayiladuthurai</div>
+    <div class="area-item">Nagapattinam</div>
+    <div class="area-item">Namakkal</div>
+    <div class="area-item">Nilgiris</div>
+    <div class="area-item">Perambalur</div>
+    <div class="area-item">Pudukottai</div>
+    <div class="area-item">Ramanathapuram</div>
+    <div class="area-item">Ranipet</div>
+    <div class="area-item">Salem</div>
+    <div class="area-item">Sivaganga</div>
+    <div class="area-item">Tenkasi</div>
+    <div class="area-item">Thanjavur</div>
+    <div class="area-item">Theni</div>
+    <div class="area-item">Thoothukudi</div>
+    <div class="area-item">Tiruchirappalli</div>
+    <div class="area-item">Tirunelveli</div>
+    <div class="area-item">Tirupathur</div>
+    <div class="area-item">Tiruppur</div>
+    <div class="area-item">Tiruvallur</div>
+    <div class="area-item">Tiruvannamalai</div>
+    <div class="area-item">Tiruvarur</div>
+    <div class="area-item">Vellore</div>
+    <div class="area-item">Viluppuram</div>
+    <div class="area-item">Virudhunagar</div>
+     <div class="area-item">Thoothukudi</div>
+  </div>
+  <div class="service-popup" id="servicePopup"></div>
+   <div class="contact-banner">
+  <div class="contact-banner-content">
+    <span class="contact-banner-text">
+      Get in Touch with Electric Dreams <br>
+       Electrical Today
+    </span>
+    <a class="contact-banner-call" href="tel:+911234567890">
+      Call(+91)1234567890
+    </a>
+  </div>
+</div>
+
+  <!--Footer-->
+<footer class="ed-footer">
+  <div class="footer-col ed-footer-brand">
+    <img class="footer-logo" src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams">
+    <div class="footer-desc">
+      Voltaic Electrical provides expert residential,<br>
+      commercial, and emergency electrical<br>
+      services across Perth.
+    </div>
+    <div class="footer-socials">
+  <img src="images/instagram.png" alt="Instagram Logo" width="18" height="18">
+<img src="images/search.png" alt="Google Logo" width="18" height="18">
+</div>
+</div>
+  <div class="footer-col">
+    <div class="footer-heading">Services</div>
+    <div class="footer-link">Lighting</div>
+    <div class="footer-link">Private Power Poles</div>
+    <div class="footer-link">Smoke Alarms</div>
+    <div class="footer-link">EV Chargers</div>
+    <div class="footer-link">Air Conditioning</div>
+    <div class="footer-link">Thermographic Imaging</div>
+    <div class="footer-link"><strong>View All</strong></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Company</div>
+    <div class="footer-link">About</div>
+    <div class="footer-link">Service Areas</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">Reviews</div>
+    <div class="footer-link">Resources</div>
+    <div class="footer-link">Sitemap</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Get in Touch</div>
+    <div class="footer-info"><span class="footer-icon">📍</span> Location, Chennai</div>
+    <div class="footer-info"><span class="footer-icon">📞</span> (+91)1234567890</div>
+    <div class="footer-info"><span class="footer-icon">✉️</span> Support@electricdreams.com</div>
+  </div>
+</footer>
+ 
+  <script>
+    const popup = document.getElementById('servicePopup');
+    let popupTimeout;
+
+    document.querySelectorAll('.area-item').forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        popup.textContent = `We proudly serve ${this.textContent}!`;
+        popup.classList.add('show');
+        clearTimeout(popupTimeout);
+        popupTimeout = setTimeout(() => {
+          popup.classList.remove('show');
+        }, 1500);
+      });
+      item.addEventListener('mouseleave', function() {
+        popup.classList.remove('show');
+        clearTimeout(popupTimeout);
+      });
+    });
+  </script>
+   <script src="script.js"></script>
+</body>
+</html>

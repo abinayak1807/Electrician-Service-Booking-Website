@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .banner-container {
+  position: relative;
+  width: 100%;
+  max-width: 1500px; /* Ideal for web, adjust as needed */
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.13);
+  background: #e2e2e2;
+}
+
+.banner-image {
+  display: block;
+  width: 100%;
+  height: 80%;
+}
+
+.banner-title {
+  position: absolute;
+  top: 14%;
+  left: 55%;
+  font-size: 4vw;
+  color: #fff;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #000;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .banner-title {
+    font-size: 8vw;
+    left: 50%;
+    top: 12%;
+    transform: translateX(-50%);
+  }
+  .banner-container {
+    max-width: 98vw;
+    border-radius: 6px;
+  }
+}
+.electrician-section {
+  display: flex;
+  gap: 32px;
+  background: #fff;
+  padding: 32px 16px;
+  border-radius: 18px;
+  max-width: 960px;
+  margin: 20px auto 0 auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,.13);
+}
+
+.left-panel, .right-panel {
+  flex: 1 1 48%;
+  min-width: 290px;
+}
+
+.service-title {
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.service-desc {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.service-rating {
+  margin-bottom: 10px;
+  color: #f2b01e;
+  font-size: 1rem;
+}
+.stars {
+  font-size: 1.3rem;
+  vertical-align: middle;
+}
+.reviews {
+  display: block;
+  font-size: .95rem;
+  color: #f59b1e;
+  margin-top: 4px;
+}
+.service-image-call {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+.service-image {
+  max-width: 94px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.10);
+}
+.call-btn {
+  background: #f2662f;
+  color: #fff;
+  font-weight: 500;
+  padding: 7px 20px;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: background 0.3s;
+  font-size: 1rem;
+  border: none;
+}
+.call-btn:hover {
+  background: #d44813;
+}
+
+.right-panel {
+  background: #2985c8;
+  padding: 24px 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  color: #fff;
+  min-width: 270px;
+}
+
+.callback-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.callback-info {
+  font-size: .98rem;
+  margin-bottom: 12px;
+}
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.callback-form input {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+}
+.callback-form input:focus {
+  outline: 2px solid #ff9900;
+}
+.callback-form button {
+  background: #f2662f;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 18px;
+  border: none;
+  padding: 10px 0;
+  font-size: 1.02rem;
+  margin-top: 7px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.callback-form button:hover {
+  background: #d44813;
+}
+
+/* Features Section */
+.features-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px auto 0 auto;
+  max-width: 960px;
+}
+
+.feature {
+  background: #fff;
+  border: 2px solid #db8523;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  text-align: center;
+  flex: 1 1 150px;
+  padding: 25px 15px;
+  min-width: 120px;
+}
+
+.feature-icon {
+  margin-bottom: 7px;
+}
+.feature-title {
+  font-size: .95rem;
+}
+
+/* Responsive styles */
+@media (max-width: 800px) {
+  .electrician-section {
+    flex-direction: column;
+    padding: 18px 8px;
+  }
+  .features-section {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .feature {
+    min-width: 48%;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-image-call {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .call-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .features-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .feature {
+    min-width: 96vw;
+    box-sizing: border-box;
+  }
+}
+.workmanship-banner {
+  display: flex;
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #2985c8;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  margin-top: 40px;
+}
+.workmanship-content {
+  flex: 1 1 55%;
+  color: #fff;
+  padding: 32px 24px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.workmanship-title {
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.18rem;
+  margin-bottom: 10px;
+}
+.workmanship-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.workmanship-actions {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.work-btn {
+  background: #ff6600;
+  color: #fff;
+  font-weight: 500;
+  padding: 9px 26px;
+  border-radius: 18px;
+  text-decoration: none;
+  font-size: 1.04rem;
+  border: none;
+  transition: background 0.3s;
+  text-align: center;
+  min-width: 130px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.12);
+}
+.work-btn:hover {
+  background: #d44813;
+}
+
+.workmanship-image {
+  flex: 1 1 45%;
+  min-width: 220px;
+  max-width: 50vw;
+  display: flex;
+  align-items: stretch;
+}
+.workmanship-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive Styles */
+@media (max-width: 760px) {
+  .workmanship-banner {
+    flex-direction: column;
+    border-radius: 0 0 10px 10px;
+  }
+  .workmanship-image {
+    max-width: 100vw;
+    min-height: 180px;
+    height: 180px;
+  }
+}
+@media (max-width: 480px) {
+  .workmanship-content {
+    padding: 14px 8px;
+  }
+  .workmanship-actions {
+    gap: 8px;
+  }
+  .work-btn {
+    min-width: 48vw;
+  }
+  .workmanship-image {
+    min-height: 124px;
+  }
+}
+
+.contact-banner {
+  width: 100%;
+  background: #e66b18;
+  border-radius: 20px;
+  padding: 28px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.contact-banner-content {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.contact-banner-text {
+  color: #fff;
+  font-size: 1.37rem;
+  font-weight: 700;
+  text-align: left;
+  flex: 2 1 0;
+  margin-right: 10px;
+  line-height: 1.28;
+}
+
+.contact-banner-call {
+  background: #fff;
+  color: #222;
+  border-radius: 38px;
+  padding: 11px 26px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  text-decoration: none;
+  outline: none;
+  transition: background 0.15s;
+  box-shadow: 0 2px 7px rgba(50,36,23,0.09);
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .contact-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+  }
+  .contact-banner-text {
+    font-size: 1.01rem;
+    text-align: center;
+    margin-right: 0;
+  }
+  .contact-banner-call {
+    font-size: 0.97rem;
+    padding: 9px 18px;
+    align-self: center;
+  }
+  .contact-banner {
+    border-radius: 13px;
+    padding: 17px 0;
+  }
+}
+.emergency-signs-box {
+  max-width: 950px;
+  margin: 32px auto;
+  background: #3783c6;
+  border-radius: 6px;
+  padding: 28px 32px 22px 32px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 18px rgba(0,0,0,.09);
+}
+
+.emergency-signs-title {
+  font-weight: bold;
+  font-size: 1.15rem;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.emergency-signs-desc {
+  font-size: 1rem;
+}
+
+.emergency-signs-desc ul {
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding-left: 18px;
+}
+
+.emergency-signs-desc li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.emergency-signs-desc strong {
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .emergency-signs-box {
+    padding: 11px 7px 16px 7px;
+  }
+  .emergency-signs-title {
+    font-size: 1.01rem;
+  }
+  .emergency-signs-desc {
+    font-size: 0.99rem;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+       <!--Header-->
+<!-- Top White Bar -->
+<div class="top-bar">
+  <div class="logo-container">
+    <img src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric dreams" />
+    <span>Electric dreams</span>
+  </div>
+  <div class="top-buttons">
+    <a href="tel:+911234567890" class="call-btn">Call(+91)1234567890</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+  <form class="search-form">
+    <input type="search" placeholder="Search electricians" />
+    <button type="submit">&#128269;</button>
+  </form>
+  <ul class="nav-menu">
+   <ul class="nav-menu">
+  <li><a href="index.html">Home</a></li>
+  <li class="dropdown">
+    <a href="service.html" class="dropdown-toggle" id="serviceNav">Services⮟</a>
+    <div class="dropdown-menu" id="serviceDropdown">
+      <div class="dropdown-col">
+        <div class="dropdown-title">Commercial services</div>
+        <ul>
+          <li>Commercial Lighting Installation</li>
+          <li>Commercial Electrician</li>
+          <li>Commercial Lighting</li>
+          <li>Commercial Switchboard</li>
+          <li>Electrical Testing & Tagging</li>
+          <li>Electrical Maintenance</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Emergency & Outdoor Security Lighting</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Residential services</div>
+        <ul>
+          <li>Air Conditioner Installation</li>
+          <li>Appliance Installation</li>
+          <li>CCTV & Alarm Installation</li>
+          <li>Digital Antenna & TV Installation</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Energy Assessment & Management</li>
+          <li>Smart Home Installation</li>
+          <li>Lighting, Fans and PowerPoints</li>
+          <li>Smoke Alarm Installation</li>
+          <li>Switchboard Health Check</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Why Choose Us?</div>
+        <div class="dropdown-why">
+          Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="emergency.html">Emergency electrician</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="areas.html">Areas we service</a></li>
+  <li><a href="account.html">Account</a></li>
+      <li><a href="#" id="cartLink">Cart</a></li>
+  </ul>
+</nav>
+
+<div class="popup-overlay" id="cartPopupOverlay">
+  <div class="cart-popup">
+    <button class="close-popup" id="closeCart">&times;</button>
+    <div class="cart-title">Cart</div>
+    <div class="cart-item">Bulb/tubelight holder installation</div>
+    <div class="cart-qty-row">
+      <span>Add</span>
+      <button class="qty-btn" id="decreaseQty">-</button>
+      <span id="cartQty">1</span>
+      <button class="qty-btn" id="increaseQty">+</button>
+    </div>
+    <div class="cart-amount">Amount: ₹<span id="cartAmount">109</span></div>
+    <div class="visitation-alert" id="visitAlert">Add ₹92 more to save on visitation fees</div>
+    <button class="book-btn" id="bookNowBtn" onclick="window.location.href='booking.html'">Book now</button>
+    <div class="divider"></div>
+    <div class="visitation-offer-block">
+      <div class="visit-offer-title">
+        <span style="font-size:1.3em;margin-right:6px;">🟠</span>
+        Get visitation fees offer
+      </div>
+      <div class="visit-offer-desc">On orders above ₹200</div>
+      <a class="offer-link" href="#">View more offers</a>
+    </div>
+    <div class="divider"></div>
+    <div class="promise-block">
+      <div class="promise-title">UC promise</div>
+      <ul>
+        <li>Verified professionals</li>
+        <li>Hassle free booking</li>
+        <li>Transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+    <div class="banner-container">
+  <img src="images/IMG_20250619_181520_.jpg" alt="24/7 vehicle" class="banner-image">
+</div>
+
+<div class="electrician-section">
+  <div class="left-panel">
+    <div class="service-title">Professional Emergency Electrician - Fast &amp; Reliable</div>
+    <div class="service-desc">
+      24-hour Electrician In Electric dreams. Call Our Professional Electricians Now To Get Help Fast
+    </div>
+    <div class="service-rating">
+      <span class="stars">★★★★★</span>
+      <span class="reviews">Over 215 google reviews</span>
+    </div>
+    <div class="service-image-call">
+      <img src="images/IMG_20250620_140801_142.jpg" alt="Emergency 24/7" class="service-image">
+      <a href="tel:+911234567890" class="call-btn">Call: (+91)1234567890</a>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="callback-title">Request a call back</div>
+    <div class="callback-info">Fill-in your details below and we will get back to you within 30 minutes or less!</div>
+    <form class="callback-form">
+      <input type="text" placeholder="Name">
+      <input type="text" placeholder="Mobile">
+      <input type="email" placeholder="Email address">
+      <input type="text" placeholder="Services">
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+ <h4 style="margin-left: 160px;">Why Choose Our Electrician?</h4>
+<div class="features-section">
+  <div class="feature">
+    <div class="feature-icon">
+      <!-- Warranty Icon: Shield -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <path d="M16 3 L28 7 V15 C28 23 16 29 16 29 C16 29 4 23 4 15 V7 L16 3 Z" fill="none" stroke="#FF6600" stroke-width="2"/>
+        <path d="M16 11 L16 19 M16 19 L12 15 M16 19 L20 15" fill="none" stroke="#FF6600" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="feature-title">Lifetime Workmanship Warranty</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">
+      <!-- Guarantee Icon: Currency -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="#FF6600" stroke-width="2"/>
+        <text x="16" y="22" font-size="16" text-anchor="middle" fill="#FF6600" font-family="Arial" font-weight="bold">$</text>
+      </svg>
+    </div>
+    <div class="feature-title">Money Back Guarantee</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">
+      <!-- Emergency Icon: Bell -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <path d="M8 22 Q16 8, 24 22 Z" fill="none" stroke="#FF6600" stroke-width="2"/>
+        <circle cx="16" cy="25" r="2" fill="#FF6600"/>
+        <text x="16" y="16" font-size="10" text-anchor="middle" fill="#FF6600" font-family="Arial">24/7</text>
+      </svg>
+    </div>
+    <div class="feature-title">24/7 Emergency Service</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">
+      <!-- Reviews Icon: Star -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <polygon points="16,5 20,20 31,12 8,12 19,20" fill="#FF6600" stroke="#FF6600" stroke-width="1"/>
+        <text x="16" y="28" font-size="10" text-anchor="middle" fill="#FF6600" font-family="Arial">190+</text>
+      </svg>
+    </div>
+    <div class="feature-title">190+ 5-Star Customer Reviews</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">
+      <!-- Award Icon: Trophy -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <rect x="12" y="10" width="8" height="10" fill="none" stroke="#FF6600" stroke-width="2"/>
+        <circle cx="16" cy="10" r="4" fill="none" stroke="#FF6600" stroke-width="2"/>
+        <path d="M14,20 Q16,24 18,20" fill="none" stroke="#FF6600" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="feature-title">Awarded For Service Excellence</div>
+  </div>
+</div>
+
+<div class="workmanship-banner">
+  <div class="workmanship-content">
+    <div class="workmanship-title">Quality Workmanship</div>
+    <div class="workmanship-desc">
+      At electrical dreams, we understand that electrical emergencies can happen at any time. Whether it's a power outage, faulty wiring, sparking outlets, or an electrical hazard, our emergency electricians are ready to respond quickly to restore safety and functionality to your home or business.<br><br>
+      When you call us for an emergency electrical service, our licensed electricians will promptly assess the situation, identify the cause, and provide fast, effective repairs. We follow Australian safety standards and use high-quality equipment to resolve issues safely, preventing further risks or damage.<br><br>
+      Our lifetime workmanship warranty reflects our confidence in the reliability of our services. If you encounter electrical problems related to our repairs, we will be there to resolve them efficiently and professionally. Your safety is our top priority.<br><br>
+      Choose Adelaide Urban Electrical for reliable emergency electrical services and get the help you need—day or night. With our expert team, you can have peace of mind knowing your electrical issues will be resolved quickly and safely.
+    </div>
+    <div class="workmanship-actions">
+      <a href="tel:" class="work-btn">Call Now</a>
+      <a href="#" class="work-btn">Send a Message</a>
+    </div>
+  </div>
+  <div class="workmanship-image">
+    <img src="images/IMG_20250617_205804_345.jpg" alt="electricians team">
+  </div>
+</div>
+<div class="contact-banner">
+  <div class="contact-banner-content">
+    <span class="contact-banner-text">
+      Get in Touch with Electric Dreams <br>
+       Electrical Today
+    </span>
+    <a class="contact-banner-call" href="tel:+911234567890">
+      Call(+91)1234567890
+    </a>
+  </div>
+</div>
+<div class="emergency-signs-box">
+  <div class="emergency-signs-title">
+    Signs you need an emergency electrician
+  </div>
+  <div class="emergency-signs-desc">
+    Many signs indicate when it’s time to call a 24 hour electrician for help with your electrical problems. Here’s a quick list of what to look for:
+    <ul>
+      <li>
+        <strong>Smoke coming out of your outlets</strong> – Smoke from power outlets can signify that the wiring in your home or business is faulty and needs to be replaced. If you don’t have an after-hours electrician on hand to inspect the problem, it could cause a fire. If you see smoke or hear crackling sounds from an outlet, turn off the power at the breaker box and call an expert.
+      </li>
+      <li>
+        <strong>Smell of burning electronics</strong> – When you suddenly smell burning electronics, something might be wrong with your electrical system. If the smell is strong and seems to be coming from more than one device in your home, it’s time to call an emergency electrician.
+      </li>
+      <li>
+        <strong>Sudden isolated loss of power</strong> – If there is a sudden loss of power over a small area or within one room of your home, this could be due to a short circuit or blown fuse, or it could result from faulty wiring that needs to be repaired immediately.
+      </li>
+      <li>
+        <strong>Circuit breaker keeps tripping or resetting</strong> – Circuit breakers are supposed to trip when they sense too much current, but if they trip too often, there might be something wrong with the wiring, or your breaker may be faulty.
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<!--Footer-->
+<footer class="ed-footer">
+  <div class="footer-col ed-footer-brand">
+    <img class="footer-logo" src="images/IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams">
+    <div class="footer-desc">
+      Voltaic Electrical provides expert residential,<br>
+      commercial, and emergency electrical<br>
+      services across Perth.
+    </div>
+    <div class="footer-socials">
+  <img src="images/instagram.png" alt="Instagram Logo" width="18" height="18">
+<img src="images/search.png" alt="Google Logo" width="18" height="18">
+
+</div>
+
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Services</div>
+    <div class="footer-link">Lighting</div>
+    <div class="footer-link">Private Power Poles</div>
+    <div class="footer-link">Smoke Alarms</div>
+    <div class="footer-link">EV Chargers</div>
+    <div class="footer-link">Air Conditioning</div>
+    <div class="footer-link">Thermographic Imaging</div>
+    <div class="footer-link"><strong>View All</strong></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Company</div>
+    <div class="footer-link">About</div>
+    <div class="footer-link">Service Areas</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">Reviews</div>
+    <div class="footer-link">Resources</div>
+    <div class="footer-link">Sitemap</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Get in Touch</div>
+    <div class="footer-info"><span class="footer-icon">📍</span> Location, Chennai</div>
+    <div class="footer-info"><span class="footer-icon">📞</span> (+91)1234567890</div>
+    <div class="footer-info"><span class="footer-icon">✉️</span> Support@electricdreams.com</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+  document.querySelector('.callback-form').addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent form submission
+    alert('Message sent successfully!');
+  });
+  //
+   document.querySelector('.work-btn[href^="tel:"]').addEventListener('click', function(event) {
+    event.preventDefault();
+    alert('Calling now...');
+  });
+
+  document.querySelector('.work-btn[href="#"]').addEventListener('click', function(event) {
+    event.preventDefault();
+    alert('Message sent successfully!');
+  });
+</script>
+
+</body>
+</html>

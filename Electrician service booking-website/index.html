@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top White Bar Styling */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ececec;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column; /* stack text below logo */
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.logo-container img {
+  height: 40px; /* bigger logo */
+}
+
+.logo-container span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e66016;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.call-btn {
+  background: #e66016;
+  border-radius: 22px;
+  padding: 8px 20px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book-btn {
+  border: 2px solid #e66016;
+  border-radius: 22px;
+  padding: 8px 20px;
+  color: #e66016;
+  font-weight: 600;
+  text-decoration: none;
+  background: white;
+}
+
+/* Navigation Bar Styling */
+.nav-bar {
+  background: #e66016;
+  display: flex;
+  align-items: center;
+  padding: 8px 24px;
+  gap: 40px;
+}
+
+.search-form {
+  display: flex;
+  border-radius: 20px;
+  background: white;
+  padding: 0 10px;
+}
+
+.search-form input {
+  border: none;
+  outline: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.search-form button {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #e66016;
+}
+
+.nav-menu {
+  display: flex;
+  flex: 1; /* fill available space to help with spacing */
+  justify-content: space-evenly; /* evenly distribute menu links */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 10px;
+}
+
+.nav-menu li a:hover {
+  color: #fdda9d;
+  border-bottom: 2px solid white;
+}
+.banner {
+  margin-left: 160px;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #c54f08;
+  color: white;
+  padding: 30px 40px;
+  border-radius: 0 0 12px 12px;
+  width: 1400px;
+  margin-top: 30px;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+
+.dropdown-menu {
+  display: none; /* hide by default */
+}
+
+.dropdown.open .dropdown-menu {
+  display: flex; /* show when parent has 'open' */
+}
+
+
+.dropdown-col {
+  flex: 1;
+  min-width: 180px;
+  margin-right: 15px;
+}
+
+.dropdown-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.dropdown-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown-col ul li {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.dropdown-why {
+  max-width: 270px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+/* Responsive */
+@media (max-width: 900px) {
+  .top-bar, .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .top-buttons, .nav-menu {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .search-form {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+ #carousel-wrapper {
+    overflow: hidden;
+    width: 90vw;
+    max-width: 1400px;
+    margin: 36px auto;
+    position: relative;
+  }
+  #carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLeft 18s linear infinite;
+  }
+  .service-card {
+    flex: 0 0 320px;
+    margin: 0 18px;
+    background: #056db3;
+    border-radius: 20px;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 350px;
+    position: relative;
+  }
+  .service-img {
+    width:90%;
+    border-radius: 20px 20px 0 0;
+    height: 250px;
+    object-fit: cover;
+  }
+  .service-info {
+    padding: 15px 14px 18px 14px;
+    width: 100%;
+  }
+  .service-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .service-desc {
+    font-size: 15px;
+    opacity: 0.93;
+  }
+  .text{
+    margin-left: 590px;
+  }
+  @keyframes scrollLeft {
+    0% { transform: translateX(0);}
+    100% { transform: translateX(-50%);}
+  }
+  @media (max-width: 600px) {
+    .service-card { flex: 0 0 77vw; min-width: 220px; }
+    #carousel-wrapper { width: 98vw; }
+  }
+  .why-choose-us-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+.why-title {
+  text-align: center;
+  color: #c15a0e;
+  margin-bottom: 26px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.content-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, 160px);
+  gap: 12px;
+  flex: 1 1 360px;
+  max-width: 400px;
+}
+.img {
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+}
+.img1 { background-image: url('image1.jpg'); }
+.img2 { background-image: url('image2.jpg'); }
+.img3 { background-image: url('image3.jpg'); }
+.img4 { background-image: url('image4.jpg'); }
+
+.blue-container {
+  background-color: #106cb5;
+  flex: 2 1 600px;
+  border-radius: 10px;
+  padding: 28px 34px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+.blue-desc {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+.card {
+  background: white;
+  color: #222;
+  border-radius: 6px;
+  padding: 16px 20px 14px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  min-width: 140px;
+  max-width: 240px;
+}
+.card-icon {
+  font-size: 24px;
+  margin-top: 4px;
+  color: #666;
+}
+.card-content {
+  font-size: 13px;
+  color: #222;
+}
+.card-number {
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: #222;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #222;
+}
+.card-text {
+  font-weight: 400;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.3;
+}
+.img {
+  width: 200px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+
+@media (max-width: 900px) {
+  .content-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .image-grid, .blue-container {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px 0;
+  }
+}
+.step-process-banner {
+  max-width: 1200px;
+  margin: 40px auto 0 auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.process-title {
+  margin-bottom: 36px;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.steps-container {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.step-box {
+  border: 3px solid #e46b17;
+  box-sizing: border-box;
+  width: 320px;
+  padding: 26px 22px 26px 22px;
+  background: #fff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.step-num {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.step-heading {
+  font-size: 1.13rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.step-text {
+  font-size: 1rem;
+  color: #121212;
+  line-height: 1.47;
+}
+
+@media (max-width: 1024px) {
+  .steps-container {
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+  .step-box {
+    width: 95vw;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .step-process-banner {
+    padding: 0 6px;
+  }
+  .step-box {
+    width: 100%;
+    padding: 18px 8px;
+  }
+  .process-title {
+    font-size: 1.1rem;
+  }
+  .step-num {
+    font-size: 1.3rem;
+  }
+  .step-heading {
+    font-size: 1rem;
+  }
+  .step-text {
+    font-size: 0.93rem;
+  }
+}
+.testimonial-section {
+  background: #0a67c9;
+  padding: 36px 0 40px 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin-top: 40px;
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.testimonial-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.testimonial-subtitle {
+  font-size: 1rem;
+  color: #deecfe;
+}
+
+.testimonial-cards {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.testimonial-card {
+  background: #fff;
+  color: #121212;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(19,42,83,0.09);
+  padding: 18px 16px 16px 16px;
+  width: 265px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.testimonial-stars {
+  color: #ffe066;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.testimonial-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.testimonial-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #d9e3f8 url('images/image (9).png') center/cover no-repeat;
+  margin-right: 3px;
+}
+
+.testimonial-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.testimonial-job {
+  color: #285a8b;
+  font-size: 0.99rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .testimonial-cards {
+    gap: 14px;
+  }
+  .testimonial-card {
+    width: 90vw;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  .testimonial-header {
+    margin-bottom: 16px;
+  }
+  .testimonial-title {
+    font-size: 1.04rem;
+  }
+  .testimonial-cards {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .testimonial-section {
+    padding: 14px 2px 18px 2px;
+  }
+  .testimonial-title {
+    font-size: 0.95rem;
+  }
+  .testimonial-card {
+    padding: 12px 4px;
+    width: 97vw;
+  }
+}
+.brand-partner-section {
+  text-align: center;
+  padding: 30px 0 16px 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+
+.brand-partner-title {
+  color: #ac3a00;
+  font-size: 1.14rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+.brand-partner-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 55px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  background: none;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .brand-partner-logos {
+    gap: 32px;
+  }
+  .brand-logo {
+    height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-partner-section {
+    padding: 16px 4px;
+  }
+  .brand-partner-title {
+    font-size: 0.96rem;
+  }
+  .brand-partner-logos {
+    gap: 16px;
+  }
+  .brand-logo {
+    height: 34px;
+  }
+}
+.contact-banner {
+  width: 100%;
+  background: #e66b18;
+  border-radius: 20px;
+  padding: 28px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.contact-banner-content {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.contact-banner-text {
+  color: #fff;
+  font-size: 1.37rem;
+  font-weight: 700;
+  text-align: left;
+  flex: 2 1 0;
+  margin-right: 10px;
+  line-height: 1.28;
+}
+
+.contact-banner-call {
+  background: #fff;
+  color: #222;
+  border-radius: 38px;
+  padding: 11px 26px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  text-decoration: none;
+  outline: none;
+  transition: background 0.15s;
+  box-shadow: 0 2px 7px rgba(50,36,23,0.09);
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .contact-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+  }
+  .contact-banner-text {
+    font-size: 1.01rem;
+    text-align: center;
+    margin-right: 0;
+  }
+  .contact-banner-call {
+    font-size: 0.97rem;
+    padding: 9px 18px;
+    align-self: center;
+  }
+  .contact-banner {
+    border-radius: 13px;
+    padding: 17px 0;
+  }
+}
+.faq-section {
+  max-width: 650px;
+  margin: 38px auto 0 auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 0 8px;
+}
+
+.faq-title {
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.faq-subtitle {
+  font-size: 1.03rem;
+  color: #434343;
+  margin-bottom: 22px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.faq-item {
+  background: #efefef;
+  border-radius: 11px;
+  text-align: left;
+  padding: 18px 24px 13px 24px;
+}
+
+.faq-question {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+}
+
+.faq-answer {
+  font-size: 1rem;
+  color: #272727;
+}
+
+@media (max-width: 600px) {
+  .faq-section {
+    max-width: 98vw;
+    padding: 0 3px;
+  }
+  .faq-item {
+    padding: 13px 8px 10px 8px;
+  }
+  .faq-title {
+    font-size: 1.11rem;
+  }
+  .faq-subtitle {
+    font-size: 0.97rem;
+  }
+  .faq-question {
+    font-size: 0.97rem;
+  }
+  .faq-answer {
+    font-size: 0.95rem;
+  }
+}
+.ed-footer {
+  background: #e46b17;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 18px;
+  padding: 24px 4vw 20px 4vw;
+  font-family: Arial, sans-serif;
+  margin-top: 40px;
+}
+
+.footer-col {
+  min-width: 180px;
+  max-width: 255px;
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.ed-footer-brand {
+  gap: 12px;
+}
+
+.footer-logo {
+  width: 54px;
+  height: auto;
+  margin-bottom: 3px;
+}
+
+.footer-desc {
+  font-size: 1rem;
+  line-height: 1.39;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 13px;
+  margin-top: 9px;
+}
+
+.footer-heading {
+  font-size: 1.04rem;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.footer-link {
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footer-link strong {
+  color: #fff;
+}
+
+.footer-info {
+  font-size: 1rem;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-icon {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+@media (max-width: 950px) {
+  .ed-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 4vw;
+    padding-right: 4vw;
+    gap: 17px;
+  }
+  .footer-col {
+    max-width: 100vw;
+    min-width: 0;
+    gap: 7px;
+  }
+}
+.service {
+  font-size: x-large;
+  background: #c15a0e;
+  color: white;
+  border-radius: 20px;
+  border: none;
+ margin-left: 550px;
+}
+@media (max-width: 600px) {
+  .ed-footer {
+    padding-left: 1vw;
+    padding-right: 1vw;
+    font-size: 0.97rem;
+  }
+  .footer-desc,
+  .footer-link,
+  .footer-info,
+  .footer-heading {
+    font-size: 0.94rem;
+  }
+  .footer-logo {
+    width: 44px;
+  }
+}
+
+    </style>
+</head>
+<body>
+  <!--Header-->
+<!-- Top White Bar -->
+<div class="top-bar">
+  <div class="logo-container">
+    <img src="images/IMG_20250618_142909_276-removebg-preview.png" onclick="window.location.href='index.html'" alt="Electric dreams" />
+    <span>Electric dreams</span>
+  </div>
+  <div class="top-buttons">
+    <a href="tel:+911234567890" class="call-btn">Call(+91)1234567890</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+  <form class="search-form">
+    <input type="search" placeholder="Search electricians" />
+    <button type="submit">&#128269;</button>
+  </form>
+  <ul class="nav-menu">
+   <ul class="nav-menu">
+  <li><a href="index.html">Home</a></li>
+  <li class="dropdown">
+    <a href="service.html" class="dropdown-toggle" id="serviceNav">Services⮟</a>
+    <div class="dropdown-menu" id="serviceDropdown">
+      <div class="dropdown-col">
+        <div class="dropdown-title">Commercial services</div>
+        <ul>
+          <li>Commercial Lighting Installation</li>
+          <li>Commercial Electrician</li>
+          <li>Commercial Lighting</li>
+          <li>Commercial Switchboard</li>
+          <li>Electrical Testing & Tagging</li>
+          <li>Electrical Maintenance</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Emergency & Outdoor Security Lighting</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Residential services</div>
+        <ul>
+          <li>Air Conditioner Installation</li>
+          <li>Appliance Installation</li>
+          <li>CCTV & Alarm Installation</li>
+          <li>Digital Antenna & TV Installation</li>
+          <li>Electrical Safety Inspection</li>
+          <li>Energy Assessment & Management</li>
+          <li>Smart Home Installation</li>
+          <li>Lighting, Fans and PowerPoints</li>
+          <li>Smoke Alarm Installation</li>
+          <li>Switchboard Health Check</li>
+        </ul>
+      </div>
+      <div class="dropdown-col">
+        <div class="dropdown-title">Why Choose Us?</div>
+        <div class="dropdown-why">
+          Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="emergency.html">Emergency electrician</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="areas.html">Areas we service</a></li>
+  <li><a href="account.html">Account</a></li>
+     <li><a href="#" id="cartLink">Cart</a></li>
+  </ul>
+</nav>
+
+<div class="popup-overlay" id="cartPopupOverlay">
+  <div class="cart-popup">
+    <button class="close-popup" id="closeCart">&times;</button>
+    <div class="cart-title">Cart</div>
+    <div class="cart-item">Bulb/tubelight holder installation</div>
+    <div class="cart-qty-row">
+      <span>Add</span>
+      <button class="qty-btn" id="decreaseQty">-</button>
+      <span id="cartQty">1</span>
+      <button class="qty-btn" id="increaseQty">+</button>
+    </div>
+    <div class="cart-amount">Amount: ₹<span id="cartAmount">109</span></div>
+    <div class="visitation-alert" id="visitAlert">Add ₹92 more to save on visitation fees</div>
+    <button class="book-btn" id="bookNowBtn" onclick="window.location.href='booking.html'">Book now</button>
+    <div class="divider"></div>
+    <div class="visitation-offer-block">
+      <div class="visit-offer-title">
+        <span style="font-size:1.3em;margin-right:6px;">🟠</span>
+        Get visitation fees offer
+      </div>
+      <div class="visit-offer-desc">On orders above ₹200</div>
+      <a class="offer-link" href="#">View more offers</a>
+    </div>
+    <div class="divider"></div>
+    <div class="promise-block">
+      <div class="promise-title">UC promise</div>
+      <ul>
+        <li>Verified professionals</li>
+        <li>Hassle free booking</li>
+        <li>Transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="banner">
+<img src="images/banner.PNG" alt="banner">
+</div>
+ <h2 class="text">Our Service</h2>
+ <div id="carousel-wrapper">
+    <div id="carousel-track">
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_202924_846.jpg" alt="Service 1" />
+        <div class="service-info">
+          <div class="service-title">Safe Power Distribution</div>
+          <div class="service-desc">Upgrade your switchboard for improved safety, reliability, and capacity.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_203029_459.jpg" alt="Service 2" />
+        <div class="service-info">
+          <div class="service-title">Protect Your Home</div>
+          <div class="service-desc">Ensure your home is safe with properly installed smoke alarms.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_203034_690.jpg" alt="Service 3" />
+        <div class="service-info">
+          <div class="service-title">Air Conditioning</div>
+          <div class="service-desc">Stay Cool & Comfortable, Professional installation and servicing for efficient cooling and heating.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_203117_924.jpg" alt="Service 4" />
+        <div class="service-info">
+          <div class="service-title">Energy-Efficient Lighting</div>
+          <div class="service-desc">Energy-efficient lighting for your home or business.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_203423_152.jpg" alt="Service 5" />
+        <div class="service-info">
+          <div class="service-title">Smart Home Installation</div>
+          <div class="service-desc">Upgrade your home with smart devices for convenience and security.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="images/IMG_20250617_204321_690.jpg" alt="Service 6" />
+        <div class="service-info">
+          <div class="service-title">Maintenance Services</div>
+          <div class="service-desc">Regular maintenance to keep your electrical systems safe and efficient.</div>
+        </div>
+      </div>
+    </div><br><br>
+     <button class="service" onclick="window.location.href='service.html'">View Service</button>
+  </div>
+
+<div class="why-choose-us-wrapper">
+  <h2 class="why-title">Why choose us?</h2>
+  <div class="content-row">
+    <div class="image-grid">
+    <img class="img img1" src="images/IMG_20250617_213926_902.jpg" alt="Electrician at work 1" />
+<img class="img img2" src="images/IMG_20250617_213858_644.jpg" alt="Electrician at work 2" />
+<img class="img img3" src="images/IMG_20250617_213845_502.jpg" alt="Electrician at work 3" />
+<img class="img img4" src="images/IMG_20250617_213829_655.jpg" alt="Electrician at work 4" />
+
+    </div>
+    <div class="blue-container">
+      <p class="blue-desc">
+        Our team is fully licensed and accredited, bringing extensive experience and recognised qualifications in electrical, solar, air conditioning, and more.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🔌</div>
+          <div class="card-content">
+            <div class="card-number">50+</div>
+            <div class="card-title">Years of Industry Experience</div>
+            <div class="card-text">Combining decades of expertise to provide reliable, effective electrical solutions.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <div class="card-content">
+            <div class="card-number">5000+</div>
+            <div class="card-title">Projects Completed</div>
+            <div class="card-text">Reflecting the trust businesses and home owners place in us for ongoing electrical services.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">👍</div>
+          <div class="card-content">
+            <div class="card-number">98%</div>
+            <div class="card-title">First-Time Fix Rate</div>
+            <div class="card-text">Proving our efficiency in diagnosing and resolving electrical issues on the first visit.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">$</div>
+          <div class="card-content">
+            <div class="card-number">10M</div>
+            <div class="card-title">Client Energy Savings</div>
+            <div class="card-text">Estimating the financial impact our solutions have had in reducing energy costs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="step-process-banner">
+  <h2 class="process-title">Our Proven Three Step Process</h2>
+  <div class="steps-container">
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div class="step-heading">Consultation &amp; Assessment</div>
+      <div class="step-text">
+        We begin by understanding your specific needs and goals. Our experts conduct a thorough assessment to recommend the best electrical solutions tailored to your requirements.
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div class="step-heading">Detailed Quote</div>
+      <div class="step-text">
+        After assessing your needs, we provide a clear, detailed proposal outlining the recommended approach, estimated timelines, and costs, so you know exactly what to expect.
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div class="step-heading">Installation &amp; Support</div>
+      <div class="step-text">
+        Our certified team completes your project with precision and efficiency, keeping you informed every step of the way. After installation, we provide guidance and ongoing support.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="testimonial-section">
+  <div class="testimonial-header">
+    <div class="testimonial-title">What Our Happy Customers Are Saying</div>
+    <div class="testimonial-subtitle">Discover why our clients trust us to keep their homes and businesses spotless.</div>
+  </div>
+  <div class="testimonial-cards">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">
+        Had my private power pole replaced, they did an exceptional job. Competitive pricing, was well below the other quotes I got for the job. Great service!
+      </div>
+      <div class="testimonial-profile">
+        <span class="testimonial-avatar"></span>
+        <span>
+          <span class="testimonial-name">Stephen Watts</span><br>
+          <span class="testimonial-job">Private Power Pole Installation</span>
+        </span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">
+        Connor was very diligent in troubleshooting our outdoor low voltage lighting. No problem now, all resolved by Connor, he's a good troubleshooter.
+      </div>
+      <div class="testimonial-profile">
+        <span class="testimonial-avatar"></span>
+        <span>
+          <span class="testimonial-name">Dean McKenzie</span><br>
+          <span class="testimonial-job">Outdoor Lighting</span>
+        </span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">
+        Connor and the team done an exceptional job at our property on a number of electrical tasks including the installation of downlights and ceiling fans.
+      </div>
+      <div class="testimonial-profile">
+        <span class="testimonial-avatar"></span>
+        <span>
+          <span class="testimonial-name">Daniell Polifrone</span><br>
+          <span class="testimonial-job">Lighting &amp; Ceiling Fans</span>
+        </span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">
+        Had my power short out, called after hours, they came out within the hour and had my power back up in no time! Reasonable pricing and knowledgeable tradesman. Great job mate.
+      </div>
+      <div class="testimonial-profile">
+        <span class="testimonial-avatar"></span>
+        <span>
+          <span class="testimonial-name">Dean Orchard</span><br>
+          <span class="testimonial-job">Emergency Call-Out</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="brand-partner-section">
+  <div class="brand-partner-title">Trusted Brands We Work With</div>
+  <div class="brand-partner-logos">
+    <img src="images/image (5).png" alt="Schneider Electric" class="brand-logo">
+    <img src="images/image (6).png" alt="Hager" class="brand-logo">
+    <img src="images/image (7).png" alt="Clipsal" class="brand-logo">
+    <img src="images/image (8).png" alt="NHB" class="brand-logo">
+  </div>
+</div>
+
+<div class="contact-banner">
+  <div class="contact-banner-content">
+    <span class="contact-banner-text">
+      Get in Touch with Electric Dreams <br>
+       Electrical Today
+    </span>
+    <a class="contact-banner-call" href="tel:+911234567890">
+      Call(+91)1234567890
+    </a>
+  </div>
+</div>
+
+<div class="faq-section">
+  <div class="faq-title">Frequently Asked Questions</div>
+  <div class="faq-subtitle">Everything you need to know about our services.</div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-question">Did you charge call-out fee?</div>
+      <div class="faq-answer">
+        No! We offer a $0 callout fee During Business Hours, so you only pay for the work we do—no hidden costs or surprises.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you offer emergency electrical services?</div>
+      <div class="faq-answer">
+        Yes! We provide 24/7 emergency electrical repairs, ensuring you get fast and reliable service when you need it most.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you work with business and commercial properties?</div>
+      <div class="faq-answer">
+        Yes! We provide comprehensive commercial electrical services, including office fit-outs, lighting upgrades, and compliance testing.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Are you licensed and insured?</div>
+      <div class="faq-answer">
+        Yes! Voltaic Electrical is fully licensed and insured, ensuring all work meets Australian safety standards.
+      </div>
+    </div>
+  </div>
+</div>
+<!--Footer-->
+<footer class="ed-footer">
+  <div class="footer-col ed-footer-brand">
+    <img class="footer-logo" src="images/IMG_20250618_142909_276-removebg-preview.png" onclick="window.location.href='index.html'" alt="Electric Dreams">
+    <div class="footer-desc">
+      Voltaic Electrical provides expert residential,<br>
+      commercial, and emergency electrical<br>
+      services across Perth.
+    </div>
+    <div class="footer-socials">
+  <img src="images/instagram.png" alt="Instagram Logo" width="18" height="18">
+<img src="images/search.png" alt="Google Logo" width="18" height="18">
+
+</div>
+
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Services</div>
+    <div class="footer-link">Lighting</div>
+    <div class="footer-link">Private Power Poles</div>
+    <div class="footer-link">Smoke Alarms</div>
+    <div class="footer-link">EV Chargers</div>
+    <div class="footer-link">Air Conditioning</div>
+    <div class="footer-link">Thermographic Imaging</div>
+    <div class="footer-link"><strong>View All</strong></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Company</div>
+    <div class="footer-link">About</div>
+    <div class="footer-link">Service Areas</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">Reviews</div>
+    <div class="footer-link">Resources</div>
+    <div class="footer-link">Sitemap</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-heading">Get in Touch</div>
+    <div class="footer-info"><span class="footer-icon">📍</span> Location, Chennai</div>
+    <div class="footer-info"><span class="footer-icon">📞</span> (+91)1234567890</div>
+    <div class="footer-info"><span class="footer-icon">✉️</span> Support@electricdreams.com</div>
+  </div>
+</footer>
+
+
+<script>
+  const track = document.getElementById('carousel-track');
+  // scroll effect
+  track.innerHTML += track.innerHTML;
+ </script>
+ <script src="script.js"></script>
+</body>
+</html>
